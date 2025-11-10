@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eco-Class: 환경 실천 웹앱</title>
+<style>
+    body { font-family: 'Arial', sans-serif; background-color: #e0f7fa; margin:0; padding:0; }
+    header { background-color: #00796b; color: white; text-align: center; padding: 20px; }
+    main { padding: 20px; }
+    section { margin-bottom: 40px; }
+    button { background-color: #00796b; color:white; border:none; padding:10px 20px; cursor:pointer; font-size:16px; border-radius:5px; }
+    button:hover { background-color: #004d40; }
+    .score { font-weight:bold; color:#d32f2f; }
+    input[type="text"] { padding:5px; width: 60%; margin-right:10px; }
+    .tree { font-size:50px; text-align:center; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Eco-Class: 오늘의 환경 실천</h1>
+    <p>초등학생도 쉽게 참여할 수 있는 환경 교육 웹앱</p>
+</header>
+
+<main>
+
+<section id="intro">
+    <h2>프로젝트 소개</h2>
+    <p>이 웹앱은 학생들이 매일 환경을 위해 실천한 행동을 기록하고, 작은 퀴즈를 통해 쓰레기 분리와 환경 보호를 학습하도록 도와줍니다.</p>
+    <button onclick="showQuiz()">오늘의 환경 퀴즈 풀기</button>
+</section>
+
+<section id="quiz" style="display:none;">
+    <h2>환경 퀴즈</h2>
+    <p>플라스틱과 종이는 어떻게 분리 배출해야 할까요?</p>
+    <button onclick="checkAnswer('정답')">플라스틱: 재활용, 종이: 재활용</button>
+    <button onclick="checkAnswer('오답')">플라스틱: 일반쓰레기, 종이: 일반쓰레기</button>
+    <p id="quizResult"></p>
+</section>
+
+<section id="action">
+    <h2>오늘의 환경 실천 기록</h2>
+    <input type="text" id="actionInput" placeholder="예: 텀블러 사용, 분리수거">
+    <button onclick="addAction()">기록</button>
+    <ul id="actionList"></ul>
+    <p>총 점수: <span class="score" id="score">0</span></p>
+    <div class="tree" id="treeIcon">🌱</div>
+</section>
+
+</main>
+
+<script>
+let score = 0;
+
+function showQuiz() {
+    document.getElementById('quiz').style.display = 'block';
+}
+
+function checkAnswer(answer) {
+    const result = document.getElementById('quizResult');
+    if(answer === '정답') {
+        result.textContent = "정답! 점수 1점 획득";
+        score += 1;
+        updateScore();
+    } else {
+        result.textContent = "오답입니다. 다음에 도전!";
+    }
+}
+
+function addAction() {
+    const input = document.getElementById('actionInput');
+    const action = input.value.trim();
+    if(action) {
+        const li = document.createElement('li');
+        li.textContent = action;
+        document.getElementById('actionList').appendChild(li);
+        score += 1;
+        updateScore();
+        input.value = '';
+    }
+}
+
+function updateScore() {
+    document.getElementById('score').textContent = score;
+    const tree = document.getElementById('treeIcon');
+    if(score < 3) tree.textContent = "🌱";
+    else if(score < 6) tree.textContent = "🌿";
+    else if(score < 10) tree.textContent = "🌳";
+    else tree.textContent = "🌲";
+}
+</script>
+
+</body>
+</html>
